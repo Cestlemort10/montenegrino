@@ -98,7 +98,7 @@ footer .copy{max-width:1240px;margin:36px auto 0;font-size:13px;opacity:.75}
 .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px}
 #lines{flex:1;overflow:auto;display:grid;align-content:start;gap:14px}
 .line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center}
-.line .mini{aspect-ratio:1;border-radius:4px;display:grid;place-items:center}.line .mini svg{width:70%}
+.line .mini{aspect-ratio:1;border-radius:4px;display:grid;place-items:center;position:relative;overflow:hidden}.line .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.line .mini svg{width:70%}
 .line h3{font-size:16px;font-family:Karla,sans-serif;font-weight:700}
 .qty{display:flex;align-items:center;gap:6px;margin-top:4px}
 .qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink)}
@@ -258,18 +258,17 @@ const shapes={
   camisa:c=>`<path d="M30 18 L42 12 Q50 18 58 12 L70 18 L86 34 L76 44 L70 38 L70 90 L30 90 L30 38 L24 44 L14 34 Z" fill="${c}"/><path d="M50 90 V20" stroke="#0003" stroke-width="1.5"/><path d="M42 12 L50 24 L58 12 L54 10 L50 16 L46 10 Z" fill="#fff6"/>${[34,48,62,76].map(y=>`<circle cx="50" cy="${y}" r="1.6" fill="#0005"/>`).join('')}<path d="M50 20 V90 H70 V38 L76 44 L86 34 L70 18 Z" fill="#0001"/>`,
   saco:c=>`<path d="M28 18 L42 12 L50 20 L58 12 L72 18 L86 36 L80 92 L66 92 L50 94 L34 92 L20 92 L14 36 Z" fill="${c}"/><path d="M42 12 L50 50 L44 42 L36 46 Z M58 12 L50 50 L56 42 L64 46 Z" fill="#0003"/><path d="M50 50 V94 H80 L86 36 L72 18 L58 12 Z" fill="#0001"/><rect x="58" y="66" width="12" height="3" rx="1.5" fill="#0003"/><circle cx="50" cy="60" r="2" fill="#0006"/><circle cx="50" cy="72" r="2" fill="#0006"/>`,
   pantalon:c=>`<path d="M30 10 L70 10 L76 92 L57 92 L50 34 L43 92 L24 92 Z" fill="${c}"/><rect x="30" y="10" width="40" height="7" fill="#0002"/><path d="M50 17 V34 L57 92 H76 L70 10 H50 Z" fill="#0001"/><path d="M38 18 L36 88 M62 18 L64 88" stroke="#0002" stroke-width="1.2"/>`,
-  abrigo:c=>`<path d="M28 12 L42 8 L50 16 L58 8 L72 12 L84 30 L82 96 L18 96 L16 30 Z" fill="${c}"/><path d="M42 8 L52 44 L44 38 L36 42 Z M58 8 L52 44 L60 38 L66 42 Z" fill="#0003"/><path d="M52 44 V96 H82 L84 30 L72 12 L58 8 Z" fill="#0001"/>${[52,64,76].map(y=>`<circle cx="44" cy="${y}" r="2" fill="#0006"/><circle cx="60" cy="${y}" r="2" fill="#0006"/>`).join('')}`,
   perfume:c=>`<rect x="42" y="12" width="16" height="14" rx="2" fill="#1d1714"/><rect x="46" y="26" width="8" height="8" fill="#b89a6e"/><rect x="24" y="34" width="52" height="58" rx="6" fill="${c}" opacity=".9"/><rect x="50" y="34" width="26" height="58" rx="6" fill="#0002"/><rect x="30" y="40" width="6" height="44" rx="3" fill="#fff4"/><rect x="34" y="56" width="32" height="20" rx="2" fill="#f2ece2"/><path d="M40 63 H60 M43 69 H57" stroke="#1d1714" stroke-width="1.6"/>`
 };
 const products=[
   {id:'p2',n:'Camisa cuello club',d:'Algodón oxford',p:159000,cat:'Camisas',s:'camisa',c:'#f2ece2',bg:'#cfd8f2'},
-  {id:'p6',n:'Camisa de lino',d:'Manga larga, corte recto',p:169000,cat:'Camisas',s:'camisa',c:'#9fb0a6',bg:'#e3e6eb',t:'Favorito'},
-  {id:'p1',n:'Chaqueta de tweed espiga',d:'Lana, dos botones',p:489000,cat:'Chaquetas',s:'saco',c:'#7b6a52',bg:'#d9dde4',t:'Nuevo'},
-  {id:'p4',n:'Chaqueta cruzada larga',d:'Paño de lana',p:689000,cat:'Chaquetas',s:'abrigo',c:'#c19a6b',bg:'#1f45ff'},
-  {id:'p3',n:'Pantalón de pinzas',d:'Gabardina, tiro alto',p:219000,cat:'Pantalones',s:'pantalon',c:'#3b3a46',bg:'#e3e6eb'},
-  {id:'p7',n:'Pantalón de pana',d:'Algodón, bota recta',p:199000,cat:'Pantalones',s:'pantalon',c:'#7a4a2c',bg:'#cfd8f2'},
+  {id:'p6',n:'Sobrecamisa negra',d:'Algodón sarga, corte relajado',p:169000,cat:'Camisas',s:'camisa',c:'#2a2c31',bg:'#e3e6eb',t:'Favorito'},
+  {id:'p1',n:'Abrigo cuello mao',d:'Paño de lana gris',p:489000,cat:'Chaquetas',s:'saco',c:'#6f7278',bg:'#d9dde4',t:'Nuevo'},
+  {id:'p4',n:'Chaqueta de cuero negra',d:'Cuero, cierre metálico',p:689000,cat:'Chaquetas',s:'saco',c:'#141519',bg:'#1f45ff'},
+  {id:'p3',n:'Pantalón chino oliva',d:'Algodón elástico, corte slim',p:219000,cat:'Pantalones',s:'pantalon',c:'#5f6b55',bg:'#e3e6eb'},
+  {id:'p7',n:'Pantalón chino beige',d:'Gabardina, bota recta',p:199000,cat:'Pantalones',s:'pantalon',c:'#cbb894',bg:'#cfd8f2'},
   {id:'p5',n:'Perfume Tabaco y Cuero',d:'Eau de parfum, 100 ml',p:259000,cat:'Perfumes',s:'perfume',c:'#7a3b1f',bg:'#d9dde4'},
-  {id:'p8',n:'Perfume Vetiver Clásico',d:'Eau de toilette, 100 ml',p:229000,cat:'Perfumes',s:'perfume',c:'#9fb7ff',bg:'#1a1c21'}
+  {id:'p8',n:'Perfume Ámbar y Madera',d:'Eau de toilette, 100 ml',p:229000,cat:'Perfumes',s:'perfume',c:'#c98a2e',bg:'#1a1c21'}
 ];
 const photos={p2:"camisa1",p6:"camisa2",p1:"chaqueta1",p4:"chaqueta2",p3:"pantalon1",p7:"pantalon2",p5:"perfume1",p8:"perfume2"};
 const cats=['Todo',...new Set(products.map(x=>x.cat))];
@@ -297,7 +296,7 @@ function renderCart(){
   $('count').textContent=ids.reduce((a,id)=>a+cart[id],0);
   $('total').textContent=fmt(ids.reduce((a,id)=>a+cart[id]*products.find(x=>x.id===id).p,0));
   $('lines').innerHTML=ids.length?ids.map(id=>{const x=products.find(p=>p.id===id);return `
-    <div class="line"><div class="mini" style="background:${x.bg}">${art(x)}</div>
+    <div class="line"><div class="mini" style="background:${x.bg}">${art(x)}${photos[x.id]?`<img src="img/${photos[x.id]}.jpg" alt="">`:''}</div>
       <div><h3>${x.n}</h3><div class="qty"><button type="button" data-q="-1" data-id="${id}" aria-label="Quitar uno">−</button><span>${cart[id]}</span><button type="button" data-q="1" data-id="${id}" aria-label="Agregar uno">+</button></div></div>
       <strong>${fmt(x.p*cart[id])}</strong></div>`}).join(''):'<p class="empty">Tu carrito está vacío.</p>';
 }
