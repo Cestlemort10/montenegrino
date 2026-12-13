@@ -54,6 +54,7 @@ nav ul a{text-decoration:none;color:var(--soft)}nav ul a:hover{color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px 22px}
 .item .pic{aspect-ratio:4/5;border-radius:6px;display:grid;place-items:center;position:relative;overflow:hidden}
 .item .pic svg{width:72%;height:auto}
+.item .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .item .tag{position:absolute;top:12px;left:12px;background:var(--bg);color:var(--ink);font-size:13px;padding:3px 10px;border-radius:999px}
 .item h3{font-size:20px;margin:14px 0 2px}
 .item p{margin:0;color:var(--soft);font-size:15px}
@@ -202,7 +203,7 @@ footer .copy{max-width:1240px;margin:36px auto 0;font-size:13px;opacity:.75}
     <div class="chips" id="chips"></div>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="note">Productos, precios e ilustraciones de ejemplo: cámbialos por los tuyos y tus fotos.</p>
+  <p class="note">Productos, precios y fotos de ejemplo: cámbialos por los tuyos.</p>
 </div></section>
 
 <section class="band story" id="casa"><div class="wrap">
@@ -270,6 +271,7 @@ const products=[
   {id:'p5',n:'Perfume Tabaco y Cuero',d:'Eau de parfum, 100 ml',p:259000,cat:'Perfumes',s:'perfume',c:'#7a3b1f',bg:'#d9dde4'},
   {id:'p8',n:'Perfume Vetiver Clásico',d:'Eau de toilette, 100 ml',p:229000,cat:'Perfumes',s:'perfume',c:'#9fb7ff',bg:'#1a1c21'}
 ];
+const photos={p2:"camisa1",p6:"camisa2",p1:"chaqueta1",p4:"chaqueta2",p3:"pantalon1",p7:"pantalon2",p5:"perfume1",p8:"perfume2"};
 const cats=['Todo',...new Set(products.map(x=>x.cat))];
 const fmt=n=>'$'+n.toLocaleString('es-CO');
 const art=(x)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${shapes[x.s](x.c)}</svg>`;
@@ -284,7 +286,7 @@ function renderChips(){
 function renderGrid(){
   $('grid').innerHTML=products.filter(x=>filter==='Todo'||x.cat===filter).map(x=>`
     <article class="item">
-      <div class="pic" style="background:${x.bg}">${x.t?`<span class="tag">${x.t}</span>`:''}${art(x)}</div>
+      <div class="pic" style="background:${x.bg}">${art(x)}${photos[x.id]?`<img src="img/${photos[x.id]}.jpg" alt="${x.n}" loading="lazy">`:''}${x.t?`<span class="tag">${x.t}</span>`:''}</div>
       <h3>${x.n}</h3><p>${x.d}</p>
       <div class="row"><span class="price">${fmt(x.p)}</span><button class="add" type="button" data-id="${x.id}">Agregar</button></div>
     </article>`).join('');
@@ -311,6 +313,7 @@ function change(id,q){
   save();renderCart();
 }
 
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.c;renderChips();renderGrid()});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;change(b.dataset.id,1);b.textContent='Agregado ✓';setTimeout(()=>b.textContent='Agregar',1200)});
 $('lines').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)change(b.dataset.id,+b.dataset.q)});
