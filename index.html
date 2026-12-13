@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Montenegrino</title>
-<meta name="claude:search" content="Página de tienda en línea de ropa y perfumes para caballero con estilo vintage modernizado. Se filtran camisas, chaquetas, pantalones y perfumes y se agregan al carrito. Fondo gris con bandas azul eléctrico y toques negros, tipografía serif clásica con texto sans limpio e ilustraciones de prendas, bolso de cuero y perfumes.">
+<meta name="claude:search" content="Página de tienda en línea de ropa y perfumes para caballero con estilo vintage modernizado. Se filtran camisas, chaquetas, pantalones, jeans y perfumes y se agregan al carrito. Fondo gris con bandas azul eléctrico y toques negros, tipografía serif clásica con texto sans limpio e ilustraciones de prendas, bolso de cuero y perfumes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -264,14 +264,25 @@ const shapes={
 const products=[
   {id:'p2',n:'Camisa cuello club',d:'Algodón oxford',p:159000,cat:'Camisas',s:'camisa',c:'#f2ece2',bg:'#cfd8f2'},
   {id:'p6',n:'Sobrecamisa negra',d:'Algodón sarga, corte relajado',p:169000,cat:'Camisas',s:'camisa',c:'#2a2c31',bg:'#e3e6eb',t:'Favorito'},
+  {id:'p9',n:'Camisa de lino cuello mao',d:'Lino lavado, manga larga',p:179000,cat:'Camisas',s:'camisa',c:'#e6e1d6',bg:'#d9dde4'},
+  {id:'p10',n:'Camisa a rayas azul',d:'Popelina de algodón',p:165000,cat:'Camisas',s:'camisa',c:'#8ea6d8',bg:'#cfd8f2'},
   {id:'p1',n:'Abrigo cuello mao',d:'Paño de lana gris',p:489000,cat:'Chaquetas',s:'saco',c:'#6f7278',bg:'#d9dde4',t:'Nuevo'},
   {id:'p4',n:'Chaqueta de cuero negra',d:'Cuero, cierre metálico',p:689000,cat:'Chaquetas',s:'saco',c:'#141519',bg:'#1f45ff'},
+  {id:'p11',n:'Chaqueta de ante con borrego',d:'Ante marrón, cuello de borrego',p:549000,cat:'Chaquetas',s:'saco',c:'#7a4a2c',bg:'#e3e6eb'},
+  {id:'p12',n:'Chaqueta de jean',d:'Denim lavado medio',p:259000,cat:'Chaquetas',s:'saco',c:'#4a6fa5',bg:'#cfd8f2',t:'Nuevo'},
   {id:'p3',n:'Pantalón chino oliva',d:'Algodón elástico, corte slim',p:219000,cat:'Pantalones',s:'pantalon',c:'#5f6b55',bg:'#e3e6eb'},
   {id:'p7',n:'Pantalón chino beige',d:'Gabardina, bota recta',p:199000,cat:'Pantalones',s:'pantalon',c:'#cbb894',bg:'#cfd8f2'},
+  {id:'p13',n:'Pantalón de lino con cordón',d:'Lino arena, cintura cómoda',p:189000,cat:'Pantalones',s:'pantalon',c:'#cdbfa6',bg:'#d9dde4'},
+  {id:'p14',n:'Pantalón negro de vestir',d:'Lana fría, corte recto',p:239000,cat:'Pantalones',s:'pantalon',c:'#141519',bg:'#e3e6eb'},
+  {id:'p15',n:'Jean clásico azul',d:'Denim 100% algodón, corte recto',p:189000,cat:'Jeans',s:'pantalon',c:'#4a6fa5',bg:'#cfd8f2'},
+  {id:'p16',n:'Jean slim azul medio',d:'Denim elástico',p:179000,cat:'Jeans',s:'pantalon',c:'#5b7fb8',bg:'#d9dde4',t:'Favorito'},
+  {id:'p17',n:'Jean negro ajustado',d:'Denim negro, corte skinny',p:185000,cat:'Jeans',s:'pantalon',c:'#1a1c21',bg:'#e3e6eb'},
+  {id:'p18',n:'Jean claro desgastado',d:'Denim lavado claro, rodillas rotas',p:175000,cat:'Jeans',s:'pantalon',c:'#9fb7d8',bg:'#cfd8f2'},
   {id:'p5',n:'Perfume Tabaco y Cuero',d:'Eau de parfum, 100 ml',p:259000,cat:'Perfumes',s:'perfume',c:'#7a3b1f',bg:'#d9dde4'},
-  {id:'p8',n:'Perfume Ámbar y Madera',d:'Eau de toilette, 100 ml',p:229000,cat:'Perfumes',s:'perfume',c:'#c98a2e',bg:'#1a1c21'}
+  {id:'p8',n:'Perfume Ámbar y Madera',d:'Eau de toilette, 100 ml',p:229000,cat:'Perfumes',s:'perfume',c:'#c98a2e',bg:'#1a1c21'},
+  {id:'p19',n:'Perfume Cítrico Fresco',d:'Eau de toilette, 100 ml',p:209000,cat:'Perfumes',s:'perfume',c:'#9fb7ff',bg:'#d9dde4'}
 ];
-const photos={p2:"camisa1",p6:"camisa2",p1:"chaqueta1",p4:"chaqueta2",p3:"pantalon1",p7:"pantalon2",p5:"perfume1",p8:"perfume2"};
+const photos={p2:"camisa1",p6:"camisa2",p9:"camisa3",p10:"camisa4",p1:"chaqueta1",p4:"chaqueta2",p11:"chaqueta3",p12:"chaqueta4",p3:"pantalon1",p7:"pantalon2",p13:"pantalon3",p14:"pantalon4",p15:"jean1",p16:"jean2",p17:"jean3",p18:"jean4",p5:"perfume1",p8:"perfume2"};
 const cats=['Todo',...new Set(products.map(x=>x.cat))];
 const fmt=n=>'$'+n.toLocaleString('es-CO');
 const art=(x)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${shapes[x.s](x.c)}</svg>`;
